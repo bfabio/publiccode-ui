@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { absoluteUrl } from './absoluteUrl.js';
 
-const ASSET_BASE_URL = process.env.ASSETS_URL ?? 'https://bfabio.github.io/software-catalog-assets';
+const ASSET_BASE_URL = process.env.ASSETS_URL ?? '';
 
 function assetSourceUrl(url, repoUrl) {
   if (!url || /^https?:\/\//i.test(url)) return url;
@@ -36,6 +36,7 @@ export function catalogAssetUrl(url) {
 export function resolveCatalogAsset(url, repoUrl) {
   const fallback = absoluteUrl(url, repoUrl);
   if (!fallback) return null;
+  if (!ASSET_BASE_URL) return { src: fallback, fallback: null };
   const source = assetSourceUrl(url, repoUrl);
 
   return {
