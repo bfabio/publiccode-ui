@@ -24,9 +24,10 @@ interface Props {
   locale?: string;
   repoUrl?: string | null;
   overview?: { href: string; label: string } | null;
+  hasOldestCommit?: boolean;
 }
 
-export const SoftwareMetrics: React.FC<Props> = ({ softwareId, catalogId, locale = "en", repoUrl = null, overview = null }) => {
+export const SoftwareMetrics: React.FC<Props> = ({ softwareId, catalogId, locale = "en", repoUrl = null, overview = null, hasOldestCommit = true }) => {
   const L = LABELS[locale === "it" ? "it" : "en"];
   const { activity, stats, loaded } = useActivityData(softwareId, catalogId);
   const { config, overridden, ready, setWeight, setSplit, setIssueMode, setXmaxMode, resetToGlobal } = usePageActivityConfig(softwareId);
@@ -41,10 +42,79 @@ export const SoftwareMetrics: React.FC<Props> = ({ softwareId, catalogId, locale
   );
 
   if (loaded && !activity) return null;
-  // An empty island has no box (astro-island is display: contents)
-  // and a boxless client:visible island never intersects, so the
-  // pre-fetch render must keep a visible shell.
-  if (!activity || !result) return <section className="software-metrics" aria-busy="true" />;
+
+  const win = activity?.recentDays ?? 180;
+  const code: CodeRow[] = [
+    { label: L.contributors, kind: "git", value: activity?.contributors ?? 0 },
+    { label: L.commitsAll, kind: "git", value: activity?.commitsAllTime ?? 0 },
+    { label: L.mergesAll, kind: "forge", key: "pullRequestsAllTime" },
+    { label: L.commitsWindow(win), kind: "git", value: activity?.commitsRecent ?? 0 },
+    { label: L.mergesWindow(win), kind: "forge", key: "pullRequestsRecent" },
+  ];
+  const community: [string, ForgeMetric][] = [
+    [L.stars, "stars"],
+    [L.forks, "forks"],
+    [L.issuesOpen, "issuesOpen"],
+    [L.issuesClosed, "issuesClosed"],
+  ];
+  const head = (
+    <div className="software-metrics-head">
+      <h2><FontAwesomeIcon icon={faChartColumn} /> {L.section}</h2>
+      {overview && <a className="software-metrics-overview" href={overview.href}>{overview.label}</a>}
+    </div>
+  );
+
+  // Until the data arrives, lay out the same rows with blank values so
+  // the card already takes its final room and the text below it stays
+  // put. A boxless client:visible island would also never hydrate.
+  if (!activity || !result) {
+    const blank = "\u00A0";
+    return (
+      <section className="software-metrics" aria-busy="true">
+        {head}
+        <div className="metrics-grid">
+          <div className="metrics-group">
+            <h3>{L.groupCode}</h3>
+            <dl>
+              {[...(hasOldestCommit ? [L.oldestCommit] : []), ...code.map((row) => row.label)].map((label) => (
+                <React.Fragment key={label}>
+                  <dt>{label}</dt>
+                  <dd>{blank}</dd>
+                </React.Fragment>
+              ))}
+            </dl>
+          </div>
+          <div className="metrics-group">
+            <h3>{L.groupCommunity}</h3>
+            <dl>
+              {community.map(([label]) => (
+                <React.Fragment key={label}>
+                  <dt>{label}</dt>
+                  <dd>{blank}</dd>
+                </React.Fragment>
+              ))}
+            </dl>
+          </div>
+        </div>
+        <div className="activity-score-badge is-loading">
+          <span className="activity-label">{L.scoreLabel}</span>
+          <div className="activity-score">
+            <span className="activity-value">{blank}</span>
+            <span className="activity-max">/ 100</span>
+          </div>
+          <div className="activity-score-meta">
+            <small className="activity-collected-at">{blank}</small>
+          </div>
+          {debugEnabled && (
+            <button type="button" className="activity-weights-toggle" disabled>
+              <span>{L.debugShow}</span>
+              <FontAwesomeIcon icon={faAngleDown} />
+            </button>
+          )}
+        </div>
+      </section>
+    );
+  }
 
   const confirmResetToGlobal = () => {
     if (window.confirm(L.resetGlobalConfirmation)) resetToGlobal();
@@ -55,20 +125,6 @@ export const SoftwareMetrics: React.FC<Props> = ({ softwareId, catalogId, locale
   const collected = collectedAt(activity);
   const collectedDate = collected ? formatDate(collected, locale) : null;
 
-  const win = activity.recentDays ?? 180;
-  const code: CodeRow[] = [
-    { label: L.contributors, kind: "git", value: activity.contributors },
-    { label: L.commitsAll, kind: "git", value: activity.commitsAllTime },
-    { label: L.mergesAll, kind: "forge", key: "pullRequestsAllTime" },
-    { label: L.commitsWindow(win), kind: "git", value: activity.commitsRecent },
-    { label: L.mergesWindow(win), kind: "forge", key: "pullRequestsRecent" },
-  ];
-  const community: [string, ForgeMetric][] = [
-    [L.stars, "stars"],
-    [L.forks, "forks"],
-    [L.issuesOpen, "issuesOpen"],
-    [L.issuesClosed, "issuesClosed"],
-  ];
   const forgeValue = (key: ForgeMetric, value: number) => {
     const href = forgeMetricUrl(repoUrl, key);
     const text = fmt(value, locale);
@@ -77,10 +133,7 @@ export const SoftwareMetrics: React.FC<Props> = ({ softwareId, catalogId, locale
 
   return (
     <section className="software-metrics">
-      <div className="software-metrics-head">
-        <h2><FontAwesomeIcon icon={faChartColumn} /> {L.section}</h2>
-        {overview && <a className="software-metrics-overview" href={overview.href}>{overview.label}</a>}
-      </div>
+      {head}
 
       <div className="metrics-grid">
         <div className="metrics-group">

@@ -46,6 +46,9 @@ export async function getStaticPaths() {
         // The metric values live in /software-data/ fragments the
         // islands fetch, so metric churn leaves this page cached.
         hasActivity: (softwareAnalysis.get(s.id) ?? null) !== null,
+        // Lets the activity card keep room for the first commit row
+        // only when the loaded card will show it.
+        hasOldestCommit: !Number.isNaN(Date.parse(softwareAnalysis.get(s.id)?.oldestCommit ?? '')),
         badges: openCodeBadges.get(s.id) ?? null,
         // Resolved here so the cache key changes on the day a
         // contract ends, even when the software data does not.
@@ -62,7 +65,7 @@ export async function getStaticPaths() {
 
 const locale = Astro.currentLocale ?? 'en';
 const base = localeBase(locale);
-const { software, license, catalogName, catalogFlag: flag, multiCatalog, hasActivity, badges, contract } = Astro.props;
+const { software, license, catalogName, catalogFlag: flag, multiCatalog, hasActivity, hasOldestCommit, badges, contract } = Astro.props;
 const pc = software.publiccode;
 
 const { description: desc, lang: descLang } = pickDescription(pc.description, locale);
@@ -256,7 +259,7 @@ const badgeRadar = makeRadar(
       </section>
     )}
 
-    {hasActivity && <SoftwareMetrics client:visible softwareId={software.id} catalogId={software.catalogId} locale={locale} repoUrl={repoUrl} overview={activityOverview} />}
+    {hasActivity && <SoftwareMetrics client:visible softwareId={software.id} catalogId={software.catalogId} locale={locale} repoUrl={repoUrl} overview={activityOverview} hasOldestCommit={hasOldestCommit} />}
 
     {features.length > 0 && (
       <section class="software-features">
