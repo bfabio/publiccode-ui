@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { sortByScores, sortItems } from "./sortSoftware";
 
 const item = (id: string, name = id, releaseDate = "") => ({ id, name, releaseDate });
@@ -167,5 +167,20 @@ describe("relevance first", () => {
     ];
     const out = sortItems(items, "release_date_desc", undefined, undefined, true);
     expect(out.map((i) => i.id)).toEqual(["new", "old"]);
+  });
+});
+
+describe("browser language", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("keeps the static page order in a Turkish browser", () => {
+    const items = [item("iris", "Iris"), item("ice", "ice")];
+    const turkish = new Intl.Collator("tr");
+    vi.spyOn(String.prototype, "localeCompare").mockImplementation(function (this: string, other: string) {
+      return turkish.compare(this, other);
+    });
+    expect(sortItems(items, "name_asc").map((i) => i.id)).toEqual(["ice", "iris"]);
   });
 });
