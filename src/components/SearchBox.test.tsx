@@ -127,3 +127,67 @@ describe("text composition", () => {
     expect(input.value).toBe("東京");
   });
 });
+
+describe("suggestion clicks", () => {
+  beforeEach(async () => {
+    vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+    destination = { href: "" };
+    vi.stubGlobal("window", new Proxy(window, {
+      get(target, key) {
+        if (key === "location") return destination;
+        const value = Reflect.get(target, key);
+        return typeof value === "function" ? value.bind(target) : value;
+      },
+    }));
+    const { loadSearchIndex } = await import("../lib/searchIndex");
+    vi.mocked(loadSearchIndex).mockResolvedValueOnce([{
+      id: "sample",
+      name: "Sample",
+      shortDescription: "A sample tool",
+      logo: null,
+      logoFallback: null,
+      nameLower: "sample",
+      searchText: "sample a sample tool",
+    }]);
+    container = document.createElement("div");
+    document.body.append(container);
+    root = createRoot(container);
+    await act(async () => {
+      root.render(<SearchBox indexUrl="/suggestions-index.json" base="/catalog" />);
+    });
+    input = container.querySelector("input")!;
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(input, "sam");
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  });
+
+  afterEach(() => {
+    act(() => { root.unmount(); });
+    container.remove();
+    vi.unstubAllGlobals();
+  });
+
+  const press = (init: MouseEventInit) => {
+    const option = container.querySelector('[role="option"]')!;
+    act(() => { option.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, cancelable: true, ...init })); });
+  };
+
+  it("opens the software page on a left press", () => {
+    press({ button: 0 });
+    expect(destination.href).toBe("/catalog/software/sample/");
+  });
+
+  it.each([
+    ["a right press", { button: 2 }],
+    ["a middle press", { button: 1 }],
+    ["Ctrl+press", { button: 0, ctrlKey: true }],
+    ["Cmd+press", { button: 0, metaKey: true }],
+    ["Shift+press", { button: 0, shiftKey: true }],
+  ])("leaves %s to the link", (_, init) => {
+    press(init);
+    expect(destination.href).toBe("");
+    const link = container.querySelector<HTMLAnchorElement>('[role="option"] a')!;
+    expect(link.getAttribute("href")).toBe("/catalog/software/sample/");
+  });
+});

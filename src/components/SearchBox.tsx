@@ -26,6 +26,9 @@ const MAX_SUGGESTIONS = 7;
 
 const suggestionId = (index: number) => `search-suggestion-${index}`;
 
+const isPlainPress = (e: React.MouseEvent) =>
+  e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
+
 export const SearchBox: React.FC<SearchBoxProps> = ({ indexUrl, base, placeholder = "Search...", clearLabel = "Clear search", value, onChange }) => {
   const [internalValue, setInternalValue] = useState("");
   const inputValue = value ?? internalValue;
@@ -198,17 +201,28 @@ export const SearchBox: React.FC<SearchBoxProps> = ({ indexUrl, base, placeholde
               role="option"
               aria-selected={i === selectedIdx}
               className={i === selectedIdx ? "selected" : ""}
-              onMouseDown={() => { window.location.href = softwareHref(s.id); }}
+              // Keep focus in the field so the list stays open for the other gestures.
+              onMouseDown={(e) => {
+                e.preventDefault();
+                if (isPlainPress(e)) window.location.href = softwareHref(s.id);
+              }}
               onMouseEnter={() => setSelectedIdx(i)}
             >
-              <span className={`suggestion-thumb image-shell ${s.logo ? 'image-loading' : ''}`}>
-                <span className="logo-placeholder" aria-hidden="true">{s.name.charAt(0).toUpperCase()}</span>
-                {s.logo && <img className="image-fallback" src={s.logo} data-fallback={s.logoFallback ?? undefined} alt="" />}
-              </span>
-              <span className="suggestion-text">
-                <strong>{highlight(s.name, inputValue.trim())}</strong>{" "}
-                <span className="suggestion-desc" lang={s.lang}>{s.shortDescription}</span>
-              </span>
+              <a
+                href={softwareHref(s.id)}
+                tabIndex={-1}
+                style={{ display: "contents", color: "inherit", textDecoration: "none" }}
+                onClick={(e) => { if (isPlainPress(e)) e.preventDefault(); }}
+              >
+                <span className={`suggestion-thumb image-shell ${s.logo ? 'image-loading' : ''}`}>
+                  <span className="logo-placeholder" aria-hidden="true">{s.name.charAt(0).toUpperCase()}</span>
+                  {s.logo && <img className="image-fallback" src={s.logo} data-fallback={s.logoFallback ?? undefined} alt="" />}
+                </span>
+                <span className="suggestion-text">
+                  <strong>{highlight(s.name, inputValue.trim())}</strong>{" "}
+                  <span className="suggestion-desc" lang={s.lang}>{s.shortDescription}</span>
+                </span>
+              </a>
             </li>
           ))}
         </ul>
