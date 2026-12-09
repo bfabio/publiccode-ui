@@ -15,6 +15,13 @@ describe("relativeDate", () => {
     expect(relativeDate(daysAgo(800), "en")).toBe("2 years ago");
   });
 
+  it("says last year, never 12 months ago", () => {
+    for (const n of [359, 360, 363, 364, 365]) {
+      expect(relativeDate(daysAgo(n), "en")).toBe(n < 360 ? "11 months ago" : "last year");
+    }
+    expect(relativeDate(daysAgo(363), "it")).toBe("anno scorso");
+  });
+
   it("localizes", () => {
     expect(relativeDate(daysAgo(0), "it")).toBe("oggi");
   });

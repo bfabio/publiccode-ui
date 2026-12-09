@@ -9,8 +9,9 @@ export function relativeDate(dateStr, locale = 'en') {
 
   if (diffDays < 1) return rtf.format(0, 'day');
   if (diffDays < 30) return rtf.format(-diffDays, 'day');
-  if (diffDays < 365) return rtf.format(-Math.floor(diffDays / 30), 'month');
-  return rtf.format(-Math.floor(diffDays / 365), 'year');
+  const months = Math.floor(diffDays / 30);
+  if (months < 12) return rtf.format(-months, 'month');
+  return rtf.format(-Math.max(1, Math.floor(diffDays / 365)), 'year');
 }
 
 // A date without a time, such as a publiccode.yml releaseDate, names a
