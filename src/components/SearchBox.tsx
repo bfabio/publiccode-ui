@@ -55,10 +55,17 @@ export const SearchBox: React.FC<SearchBoxProps> = ({ indexUrl, base, placeholde
       else requested.current = false;
     });
   }, [indexUrl]);
-  // A field focused before hydration fires no focus event.
+  // Hydration preserves the DOM value, but a later render uses React state.
   useEffect(() => {
-    if (document.activeElement === inputRef.current) loadItems();
-  }, [loadItems]);
+    const input = inputRef.current;
+    if (!input) return;
+    if (value === undefined) update(input.value);
+    // A field focused before hydration fires no focus event.
+    if (document.activeElement === input) {
+      loadItems();
+      setShowSuggestions(true);
+    }
+  }, [loadItems, update, value]);
 
   // Going back restores the page from the back/forward cache with the state
   // it had while leaving, so the field would stay disabled behind the spinner.
