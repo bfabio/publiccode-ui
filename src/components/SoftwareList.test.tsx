@@ -75,8 +75,8 @@ describe('SoftwareList CSV export', () => {
     const [header, ...rows] = await exportCsv({});
     expect(header.split(',').slice(0, 3)).toEqual(['Name', 'Page', 'Activity score']);
     expect(rows.map((row) => row.split(',').slice(0, 2))).toEqual([
-      ['OpenProject', 'http://localhost:3000/publiccode-ui/software/a1'],
-      ['OpenProject', 'http://localhost:3000/publiccode-ui/software/b2'],
+      ['OpenProject', 'http://localhost:3000/publiccode-ui/software/a1/'],
+      ['OpenProject', 'http://localhost:3000/publiccode-ui/software/b2/'],
     ]);
   });
 
@@ -84,8 +84,8 @@ describe('SoftwareList CSV export', () => {
     const [header, ...rows] = await exportCsv({ catalogs });
     expect(header.split(',').slice(0, 4)).toEqual(['Name', 'Catalog', 'Page', 'Activity score']);
     expect(rows.map((row) => row.split(',').slice(0, 3))).toEqual([
-      ['OpenProject', 'Italia', 'http://localhost:3000/publiccode-ui/software/a1'],
-      ['OpenProject', 'Germany', 'http://localhost:3000/publiccode-ui/software/b2'],
+      ['OpenProject', 'Italia', 'http://localhost:3000/publiccode-ui/software/a1/'],
+      ['OpenProject', 'Germany', 'http://localhost:3000/publiccode-ui/software/b2/'],
     ]);
   });
 });

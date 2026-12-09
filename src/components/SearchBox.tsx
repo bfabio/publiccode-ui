@@ -73,7 +73,7 @@ export const SearchBox: React.FC<SearchBoxProps> = ({ indexUrl, base, placeholde
     return () => window.removeEventListener("pageshow", reset);
   }, []);
   const softwareHref = useCallback((id: string) =>
-    withActivityConfig(`${base}/software/${id}`, readSoftwareConfig(id)),
+    withActivityConfig(`${base}/software/${id}/`, readSoftwareConfig(id)),
   [base]);
 
   const suggestions = useMemo(() => {

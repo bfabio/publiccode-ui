@@ -60,7 +60,7 @@ describe("catalog row navigation", () => {
     advance(350);
     expect(assign).not.toHaveBeenCalled();
     advance(150);
-    expect(assign).toHaveBeenCalledExactlyOnceWith("/software/sample");
+    expect(assign).toHaveBeenCalledExactlyOnceWith("/software/sample/");
   });
 
   it("cancels navigation for clicks 350 ms apart", () => {
