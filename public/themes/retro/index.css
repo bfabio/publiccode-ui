@@ -466,7 +466,13 @@ nav[aria-label="Breadcrumb"] li + li::before {
   margin: 0 0 8px;
   padding: 0;
 }
+.software-detail .software-logo:is(.image-loading, .image-loaded) {
+  height: 64px;
+  width: max-content;
+  min-width: 64px;
+}
 .software-detail .software-logo img {
+  display: block;
   max-height: 64px;
 }
 .software-detail .software-logo .logo-placeholder {
