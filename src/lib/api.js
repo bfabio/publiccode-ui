@@ -8,7 +8,7 @@ export const apiConfigured = !!API_URL;
 
 let softwareCache = null;
 let catalogsCache = null;
-let logsCache = null;
+const logsCache = new Map();
 let softwareAnalysisCache = null;
 let catalogAnalysisCache = null;
 let rootCatalogAnalysisCache = undefined;
@@ -59,7 +59,7 @@ export async function fetchAllSoftware() {
 
 export async function fetchLogs({ days = 3 } = {}) {
   if (!API_URL) return [];
-  if (logsCache) return logsCache;
+  if (logsCache.has(days)) return logsCache.get(days);
 
   const from = new Date(Date.now() - days * 86400000).toISOString();
   const logs = [];
@@ -77,8 +77,8 @@ export async function fetchLogs({ days = 3 } = {}) {
       : null;
   }
 
-  logsCache = logs;
-  return logsCache;
+  logsCache.set(days, logs);
+  return logs;
 }
 
 export async function fetchCatalogs() {
