@@ -202,7 +202,7 @@ const translations = {
     status_obsolete: "Obsoleto",
 
     maintenance_internal: "Mantenuto internamente",
-    maintenance_community: "Mantenuto dalla comunita'",
+    maintenance_community: "Mantenuto dalla comunità",
     maintenance_contract: "Mantenuto tramite contratto",
     maintenance_contract_ended: "Contratto di manutenzione scaduto",
     contractors: "Manutentori a contratto",
