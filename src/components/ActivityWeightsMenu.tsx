@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useState } from "react";
+import React, { useCallback, useEffect, useId, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSliders, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { DIMENSION_ORDER, freeWeightPoints, type ActivityConfig, type DimensionKey } from "../lib/activityScore";
@@ -23,6 +23,8 @@ export const ActivityWeightsMenu: React.FC<{ locale?: string }> = ({ locale = "e
   // slide-in only arms once the user toggles it in this page view.
   const [animated, setAnimated] = useState(false);
   const idBase = useId();
+  const openerRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
   const {
     config,
     ready,
@@ -35,13 +37,20 @@ export const ActivityWeightsMenu: React.FC<{ locale?: string }> = ({ locale = "e
   const { enabled: debugEnabled } = useActivityDebugVisibility();
   const shown = open && debugEnabled;
 
+  const close = useCallback(() => {
+    if (drawerRef.current?.contains(document.activeElement)) {
+      openerRef.current?.focus({ preventScroll: true });
+    }
+    setOpen(false);
+  }, []);
+
   useEffect(() => {
     document.documentElement.toggleAttribute("data-activity-drawer", shown);
     document.documentElement.toggleAttribute("data-activity-drawer-anim", shown && animated);
     try { sessionStorage.setItem("activity-drawer", open ? "1" : "0"); } catch {}
     if (!shown) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") close();
     };
     document.addEventListener("keydown", onKey);
     return () => {
@@ -49,7 +58,7 @@ export const ActivityWeightsMenu: React.FC<{ locale?: string }> = ({ locale = "e
       document.documentElement.removeAttribute("data-activity-drawer-anim");
       document.removeEventListener("keydown", onKey);
     };
-  }, [open, shown, animated]);
+  }, [open, shown, animated, close]);
 
   const confirmReset = () => {
     if (window.confirm(L.resetConfirmation)) reset();
@@ -60,6 +69,7 @@ export const ActivityWeightsMenu: React.FC<{ locale?: string }> = ({ locale = "e
     <>
       <button
         type="button"
+        ref={openerRef}
         className="activity-weights-btn"
         aria-label={L.globalWeights}
         title={L.globalWeights}
@@ -70,7 +80,7 @@ export const ActivityWeightsMenu: React.FC<{ locale?: string }> = ({ locale = "e
         <FontAwesomeIcon icon={faSliders} />
       </button>
       {shown && (
-        <div className={`activity-weights-drawer${ready ? "" : " is-loading"}${animated ? " is-anim" : ""}`} role="dialog" aria-label={L.globalWeights}>
+        <div ref={drawerRef} className={`activity-weights-drawer${ready ? "" : " is-loading"}${animated ? " is-anim" : ""}`} role="dialog" aria-label={L.globalWeights}>
           <div className="activity-weights-drawer-head">
             <h3>{L.globalWeights}</h3>
             <button
@@ -78,7 +88,7 @@ export const ActivityWeightsMenu: React.FC<{ locale?: string }> = ({ locale = "e
               className="activity-weights-close"
               aria-label={L.popoverClose}
               title={L.popoverClose}
-              onClick={() => setOpen(false)}
+              onClick={close}
             >
               <FontAwesomeIcon icon={faXmark} />
             </button>
