@@ -307,6 +307,7 @@ const badgeRadar = makeRadar(
           {pc.maintenance.contacts.map((c) => (
             <li>
               {contactMailto(c.email) ? <a href={contactMailto(c.email)}>{c.name}</a> : c.name}
+              {c.affiliation && <> ({c.affiliation})</>}
               {c.phone && <> {c.phone}</>}
             </li>
           ))}
