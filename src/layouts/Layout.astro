@@ -89,13 +89,21 @@ const settingsHref = `${localeBase(locale)}/settings/`;
         i.closest('.image-shell')?.classList.remove('image-loading');
       }, true);
     </script>
-    <link rel="stylesheet" id="theme-css" href={`${base}/themes/${defaultTheme}/index.css`} />
     <script is:inline define:vars={{ base, defaultTheme, themes }}>
+      // A link added by a script does not hold back the first paint unless
+      // it asks to, and changing the href of a parsed link paints the page
+      // unstyled first.
+      let activeTheme = defaultTheme;
       try {
         const saved = localStorage.getItem('theme');
-        const activeTheme = themes.includes(saved) ? saved : defaultTheme;
-        document.getElementById('theme-css').href = `${base}/themes/${activeTheme}/index.css`;
+        if (themes.includes(saved)) activeTheme = saved;
       } catch {}
+      const themeLink = document.createElement('link');
+      themeLink.rel = 'stylesheet';
+      themeLink.id = 'theme-css';
+      themeLink.setAttribute('blocking', 'render');
+      themeLink.href = `${base}/themes/${activeTheme}/index.css`;
+      document.head.append(themeLink);
       // The settings page changes these keys while other pages stay open,
       // in another tab or in the back/forward cache, so reapply them then.
       // Without site storage the settings live in memory on their own page,
@@ -121,6 +129,7 @@ const settingsHref = `${localeBase(locale)}/settings/`;
       document.documentElement.dataset.catalogView =
         new URLSearchParams(location.search).get('view') === 'table' ? 'table' : 'list';
     </script>
+    <noscript><link rel="stylesheet" id="theme-css" href={`${base}/themes/${defaultTheme}/index.css`} /></noscript>
     <link rel="alternate" hreflang="en" href={enUrl} />
     <link rel="alternate" hreflang="it" href={itUrl} />
     <link rel="alternate" hreflang="x-default" href={enUrl} />
