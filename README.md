@@ -7,7 +7,7 @@
 </h1>
 <p align="center">
   White label web frontend for browsing software catalogs by any
-  <a href="https://github.com/italia/developers-italia-api">software-catalog-api</a>
+  <a href="https://github.com/publiccodeyml/open-catalog-api">software-catalog-api</a>
   compatible API.
 </p>
 
