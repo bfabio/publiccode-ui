@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { normalizeQuery } from "./searchQuery.js";
+import { matchesAllWords, matchRanges, normalizeQuery, queryWords } from "./searchQuery.js";
 
 describe("normalizeQuery", () => {
   it("drops surrounding whitespace", () => {
@@ -19,5 +19,28 @@ describe("normalizeQuery", () => {
 
   it("returns an empty query for blank input", () => {
     expect(normalizeQuery("   ")).toBe("");
+  });
+});
+
+describe("queryWords", () => {
+  it("splits the query on any whitespace", () => {
+    expect(queryWords(" GIS  open\tsource ")).toEqual(["gis", "open", "source"]);
+    expect(queryWords("   ")).toEqual([]);
+  });
+
+  it("matches words that are apart or in another order", () => {
+    const searchText = "qgis desktop gis for open data, released as open source";
+    expect(searchText.includes("gis open source")).toBe(false);
+    expect(matchesAllWords(searchText, queryWords("gis open source"))).toBe(true);
+    expect(matchesAllWords(searchText, queryWords("source gis"))).toBe(true);
+    expect(matchesAllWords(searchText, queryWords("gis portal"))).toBe(false);
+  });
+});
+
+describe("matchRanges", () => {
+  it("marks every word and merges overlapping matches", () => {
+    expect(matchRanges("Open data GIS", queryWords("gis open"))).toEqual([[0, 4], [10, 13]]);
+    expect(matchRanges("Opendata", queryWords("open pend"))).toEqual([[0, 5]]);
+    expect(matchRanges("Map", queryWords("gis"))).toEqual([]);
   });
 });
