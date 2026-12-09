@@ -39,3 +39,22 @@ export const parseLogMessage = (message: string): ParsedLog => {
 
   return { repoUrl, repoName, diagnostics };
 };
+
+// Bitbucket Cloud marks a line with #lines-N, GitHub and GitLab with #LN.
+export const publiccodeFileUrl = (repoUrl: string | null | undefined, line?: number | null): string | null => {
+  if (!repoUrl) return null;
+  try {
+    const repo = new URL(repoUrl.replace(/\.git$/, ""));
+    const host = repo.host.toLowerCase();
+    const base = `${repo.origin}${repo.pathname}`;
+    if (host === "github.com") {
+      return `${base}/blob/HEAD/publiccode.yml${line ? `#L${line}` : ""}`;
+    }
+    if (host === "bitbucket.org") {
+      return `${base}/src/HEAD/publiccode.yml${line ? `#lines-${line}` : ""}`;
+    }
+    return `${base}/-/blob/HEAD/publiccode.yml${line ? `#L${line}` : ""}`;
+  } catch {
+    return null;
+  }
+};

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseLogMessage } from "./crawlerLog";
+import { parseLogMessage, publiccodeFileUrl } from "./crawlerLog";
 
 const header = "[https://github.com/example/tool.git] publiccode.yml found at https://raw.githubusercontent.com/example/tool/main/publiccode.yml\n\n";
 
@@ -27,5 +27,17 @@ describe("parseLogMessage", () => {
 
   it("returns no diagnostics for a log without a BAD line", () => {
     expect(parseLogMessage(header.trim()).diagnostics).toEqual([]);
+  });
+});
+
+describe("publiccodeFileUrl", () => {
+  it("links a line on GitHub and GitLab with #L", () => {
+    expect(publiccodeFileUrl("https://github.com/example/tool.git", 5)).toBe("https://github.com/example/tool/blob/HEAD/publiccode.yml#L5");
+    expect(publiccodeFileUrl("https://gitlab.example.org/group/tool", 5)).toBe("https://gitlab.example.org/group/tool/-/blob/HEAD/publiccode.yml#L5");
+  });
+
+  it("links a line on Bitbucket with #lines-", () => {
+    expect(publiccodeFileUrl("https://bitbucket.org/example/tool.git", 5)).toBe("https://bitbucket.org/example/tool/src/HEAD/publiccode.yml#lines-5");
+    expect(publiccodeFileUrl("https://bitbucket.org/example/tool", null)).toBe("https://bitbucket.org/example/tool/src/HEAD/publiccode.yml");
   });
 });

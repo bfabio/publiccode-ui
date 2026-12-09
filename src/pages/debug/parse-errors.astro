@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { fetchLogs, fetchAllSoftware } from '../../lib/api.js';
-import { parseLogMessage } from '../../lib/crawlerLog';
+import { parseLogMessage, publiccodeFileUrl } from '../../lib/crawlerLog';
 
 const logs = await fetchLogs({ days: 7 });
 const software = await fetchAllSoftware();
@@ -15,26 +15,6 @@ for (const log of logs) {
   const existing = latestByEntity.get(log.entity);
   if (!existing || log.createdAt > existing.createdAt) {
     latestByEntity.set(log.entity, log);
-  }
-}
-
-function fileUrl(repoUrl, line) {
-  if (!repoUrl) return null;
-  try {
-    const repo = new URL(repoUrl.replace(/\.git$/, ''));
-    const host = repo.host.toLowerCase();
-    let url;
-    if (host === 'github.com') {
-      url = `${repo.origin}${repo.pathname}/blob/HEAD/publiccode.yml`;
-    } else if (host === 'bitbucket.org') {
-      url = `${repo.origin}${repo.pathname}/src/HEAD/publiccode.yml`;
-    } else {
-      url = `${repo.origin}${repo.pathname}/-/blob/HEAD/publiccode.yml`;
-    }
-    if (line) url += `#L${line}`;
-    return url;
-  } catch {
-    return null;
   }
 }
 
@@ -87,7 +67,7 @@ const errorCount = entries.reduce(
                 const loc = d.line
                   ? `${d.line}:${d.column}`
                   : null;
-                const link = fileUrl(entry.repoUrl, d.line);
+                const link = publiccodeFileUrl(entry.repoUrl, d.line);
                 return (
                   <tr>
                     <td class="level" data-level={d.level}>
