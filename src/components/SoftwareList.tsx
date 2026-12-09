@@ -13,17 +13,11 @@ import { LABELS as ACTIVITY_LABELS } from "../lib/activityLabels";
 import { ActivityWeightsWidget } from "./ActivityWeightsWidget";
 import { catalogFlag } from "../lib/catalogFlags";
 import { catalogSearchText } from "../lib/catalogSearch";
-import { normalizeQuery } from "../lib/searchQuery";
+import { highlight } from "../lib/highlight";
+import { matchesAllWords, queryWords } from "../lib/searchQuery";
 import { filterOptions } from "../lib/filterOptions";
 import { hasTextSelection, ROW_NAVIGATION_DELAY_MS, rowClickAction } from "../lib/rowClick";
 import { viewportShift } from "../lib/viewportClamp";
-
-function highlight(text: string, query: string) {
-  if (!query) return text;
-  const idx = text.toLowerCase().indexOf(query.toLowerCase());
-  if (idx === -1) return text;
-  return <>{text.slice(0, idx)}<mark>{text.slice(idx, idx + query.length)}</mark>{text.slice(idx + query.length)}</>;
-}
 
 // Layout effects warn during the server render; on the client they
 // apply the URL before the first paint, so a filtered link shows no
@@ -266,8 +260,8 @@ export const SoftwareList: React.FC<{ items: SoftwareItem[]; base: string; label
   const filtered = useMemo(() => {
     let result = items;
     if (deferredQuery) {
-      const q = normalizeQuery(deferredQuery);
-      result = result.filter((i) => searchTexts.get(i)?.includes(q));
+      const words = queryWords(deferredQuery);
+      result = result.filter((i) => matchesAllWords(searchTexts.get(i) ?? "", words));
     }
     if (category) result = result.filter((i) => i.categories.includes(category));
     if (status) result = result.filter((i) => i.developmentStatus === status);
