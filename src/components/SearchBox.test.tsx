@@ -73,3 +73,57 @@ describe("search history restoration", () => {
     expect(input.value).toBe("Sample query");
   });
 });
+
+describe("text composition", () => {
+  beforeEach(async () => {
+    vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+    destination = { href: "" };
+    vi.stubGlobal("window", new Proxy(window, {
+      get(target, key) {
+        if (key === "location") return destination;
+        const value = Reflect.get(target, key);
+        return typeof value === "function" ? value.bind(target) : value;
+      },
+    }));
+    container = document.createElement("div");
+    document.body.append(container);
+    root = createRoot(container);
+    await act(async () => {
+      root.render(<SearchBox indexUrl="/search-index.json" base="/catalog" />);
+    });
+    input = container.querySelector("input")!;
+    act(() => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(input, "東京");
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  });
+
+  afterEach(() => {
+    act(() => { root.unmount(); });
+    container.remove();
+    vi.unstubAllGlobals();
+  });
+
+  it.each([
+    ["while composing", { isComposing: true }],
+    ["that ends a composition in Safari", { keyCode: 229 }],
+  ])("leaves Enter %s to the input method", (_, init) => {
+    const event = new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true, ...init });
+    act(() => { input.dispatchEvent(event); });
+    expect(destination.href).toBe("");
+    expect(event.defaultPrevented).toBe(false);
+    expect(input.disabled).toBe(false);
+
+    act(() => {
+      input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
+    });
+    expect(destination.href).toBe("/catalog/software/?q=%E6%9D%B1%E4%BA%AC");
+  });
+
+  it("keeps the text when Escape cancels a composition", () => {
+    act(() => {
+      input.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, isComposing: true }));
+    });
+    expect(input.value).toBe("東京");
+  });
+});

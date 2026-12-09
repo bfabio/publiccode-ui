@@ -101,6 +101,9 @@ export const SearchBox: React.FC<SearchBoxProps> = ({ indexUrl, base, placeholde
   }, [inputValue, items]);
 
   const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
+    // Keys pressed while an input method composes text belong to it.
+    // Safari reports the confirming Enter after compositionend, with keyCode 229.
+    if (e.nativeEvent.isComposing || e.keyCode === 229) return;
     if (e.key === "Escape") {
       update("");
       setShowSuggestions(false);
