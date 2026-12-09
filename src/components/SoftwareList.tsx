@@ -356,7 +356,7 @@ export const SoftwareList: React.FC<{ items: SoftwareItem[]; base: string; label
         ? computeActivityScore(item.activity, globalStats ?? statsByCatalog[item.catalogId] ?? null, configFor(item.id))
         : null;
       const customConfig = activityConfigReady && hasOverride(item.id) ? configFor(item.id) : null;
-      const page = new URL(withActivityConfig(`${base}/software/${item.id}`, customConfig), window.location.href).href;
+      const page = new URL(withActivityConfig(`${base}/software/${item.id}/`, customConfig), window.location.href).href;
       return [
         item.name,
         ...(withCatalog ? [item.catalogName] : []),
@@ -554,7 +554,7 @@ export const SoftwareList: React.FC<{ items: SoftwareItem[]; base: string; label
               <tbody>
                 {sorted.map((item) => {
                   const customConfig = activityConfigReady && hasOverride(item.id) ? configFor(item.id) : null;
-                  const detailHref = withActivityConfig(`${base}/software/${item.id}`, customConfig);
+                  const detailHref = withActivityConfig(`${base}/software/${item.id}/`, customConfig);
                   const v = item.activity
                     ? computeActivityScore(item.activity, globalStats ?? statsByCatalog[item.catalogId] ?? null, configFor(item.id))
                     : null;
@@ -610,7 +610,7 @@ export const SoftwareList: React.FC<{ items: SoftwareItem[]; base: string; label
         {visibleItems.map((item) => {
           const itemActivityConfig = configFor(item.id);
           const customConfig = activityConfigReady && hasOverride(item.id) ? configFor(item.id) : null;
-          const detailHref = withActivityConfig(`${base}/software/${item.id}`, customConfig);
+          const detailHref = withActivityConfig(`${base}/software/${item.id}/`, customConfig);
           const flag = catalogFlag(item.catalogSlug);
           return (
           <article key={item.id} className={openScoreId === item.id ? "is-score-open" : undefined}>
