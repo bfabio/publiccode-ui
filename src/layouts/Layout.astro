@@ -9,6 +9,11 @@ import { t, routePathname } from '../lib/i18n.js';
 import { localeRedirectScript } from '../lib/localeRedirect.js';
 import { ActivityWeightsMenu } from '../components/ActivityWeightsMenu';
 import '@fontsource-variable/inter';
+// The mono theme uses JetBrains Mono. Browsers fetch these files only
+// when a page uses the font.
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/jetbrains-mono/700.css';
 
 config.autoAddCss = false;
 
