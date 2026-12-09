@@ -38,6 +38,10 @@ const itUrl = getAbsoluteLocaleUrl('it', routePath);
 const enSwitchUrl = getRelativeLocaleUrl('en', routePath);
 const itSwitchUrl = getRelativeLocaleUrl('it', routePath);
 const settingsHref = `${localeBase(locale)}/settings/`;
+// Name the site after the page so tabs, bookmarks and search results
+// say which catalog the page belongs to. The home page is the catalog.
+const siteName = t(locale, 'catalog');
+const pageTitle = title === siteName ? title : `${title} - ${siteName}`;
 ---
 
 <html lang={locale}>
@@ -45,7 +49,7 @@ const settingsHref = `${localeBase(locale)}/settings/`;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
-    <title>{title}</title>
+    <title>{pageTitle}</title>
     <script is:inline set:html={localeRedirectScript(base)} />
     {description && <meta name="description" content={description} />}
     <script is:inline>

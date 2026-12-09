@@ -73,7 +73,7 @@ const typeLabels = codeLabels(new Set(items.map((i) => i.softwareType)), 'type_'
 ---
 
 {apiConfigured ? (
-<Layout title={t(locale, 'catalog')} description={t(locale, 'catalog_description')} breadcrumbs={[{ label: t(locale, 'home'), href: base + "/" }, { label: t(locale, 'software') }]}>
+<Layout title={t(locale, 'software')} description={t(locale, 'catalog_description')} breadcrumbs={[{ label: t(locale, 'home'), href: base + "/" }, { label: t(locale, 'software') }]}>
   <SoftwareList client:visible items={items} base={base} locale={locale}
     title={t(locale, 'catalog')}
     catalogs={multiCatalog ? catalogs : undefined}
