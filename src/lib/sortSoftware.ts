@@ -22,7 +22,11 @@ const matchRank = (name: string, query: string): number => {
 const byRank = (query?: string): Comparator => (a, b) =>
   query ? matchRank(a.name, query) - matchRank(b.name, query) : 0;
 
-const byName: Comparator = (a, b) => a.name.localeCompare(b.name);
+// A fixed collation, so the browser keeps the order of the static page
+// whatever language its settings use.
+const nameCollator = new Intl.Collator("en");
+
+const byName: Comparator = (a, b) => nameCollator.compare(a.name, b.name);
 
 const byRelease = (direction: SortDirection): Comparator => (a, b) => {
   if (!a.releaseDate && !b.releaseDate) return 0;
