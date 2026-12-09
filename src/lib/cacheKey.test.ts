@@ -15,6 +15,25 @@ describe("dataCacheKey", () => {
     expect(dataCacheKey({ a: { b: 1 } })).not.toBe(dataCacheKey({ a: { b: 2 } }));
   });
 
+  it("changes when a parsed YAML release date changes", () => {
+    const before = { releaseDate: new Date("2025-01-01") };
+    const after = { releaseDate: new Date("2026-12-09") };
+    expect(dataCacheKey({ software: { publiccode: before } })).not.toBe(
+      dataCacheKey({ software: { publiccode: after } }),
+    );
+  });
+
+  it("is stable for equal dates inside arrays and objects", () => {
+    const date = "2026-12-09T00:00:00.000Z";
+    expect(dataCacheKey([{ releaseDate: new Date(date) }])).toBe(
+      dataCacheKey([{ releaseDate: new Date(date) }]),
+    );
+    expect(dataCacheKey([{ releaseDate: new Date(date) }])).not.toBe(
+      dataCacheKey([{ releaseDate: new Date("2025-01-01") }]),
+    );
+    expect(dataCacheKey(new Date(date))).not.toBe(dataCacheKey({}));
+  });
+
   it("keeps array order significant", () => {
     expect(dataCacheKey([1, 2])).not.toBe(dataCacheKey([2, 1]));
   });
