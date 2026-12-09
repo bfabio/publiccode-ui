@@ -318,27 +318,9 @@ const badgeRadar = makeRadar(
 </Layout>
 
 <script>
-  document.querySelectorAll<HTMLElement>('[data-radar-tabs]').forEach((root) => {
-    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-radar-tab]'));
-    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-radar-panel]'));
-    for (const tab of tabs) {
-      tab.addEventListener('click', () => {
-        const active = tab.dataset.radarTab;
-        for (const candidate of tabs) {
-          candidate.setAttribute('aria-selected', String(candidate === tab));
-        }
-        for (const panel of panels) {
-          panel.hidden = panel.dataset.radarPanel !== active;
-        }
-      });
-    }
-    // The badges preference can hide the tab the page selected at
-    // build time, leaving the popover empty until a click.
-    const selected = tabs.find((tab) => tab.getAttribute('aria-selected') === 'true');
-    if (selected && getComputedStyle(selected).display === 'none') {
-      tabs.find((tab) => getComputedStyle(tab).display !== 'none')?.click();
-    }
-  });
+  import { initRadarTabs } from '../../../lib/radarTabs';
+
+  document.querySelectorAll<HTMLElement>('[data-radar-tabs]').forEach(initRadarTabs);
 </script>
 
 <script>
