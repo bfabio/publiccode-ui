@@ -142,7 +142,7 @@ const settingsHref = `${localeBase(locale)}/settings/`;
   <body>
     <header class="site-header">
       {breadcrumbs.length > 0 && (
-        <nav aria-label="Breadcrumb">
+        <nav class="breadcrumb" aria-label={t(locale, 'breadcrumb')}>
           <ol>
             {breadcrumbs.map((b) => (
               <li>{b.href ? <a href={b.href}>{b.label}</a> : <span aria-current="page">{b.label}</span>}</li>
@@ -295,14 +295,14 @@ const settingsHref = `${localeBase(locale)}/settings/`;
     align-items: center;
     padding: 0 2rem;
   }
-  .site-header nav[aria-label="Breadcrumb"] {
+  .site-header nav.breadcrumb {
     flex: 1;
     min-width: 0;
     padding: 0;
   }
   /* the page title repeats the current crumb in full, so a long name
      is cut here instead of pushing the header buttons off a phone */
-  .site-header nav[aria-label="Breadcrumb"] li:last-child {
+  .site-header nav.breadcrumb li:last-child {
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;

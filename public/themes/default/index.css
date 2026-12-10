@@ -184,14 +184,14 @@ h2 {
 
 /* ── breadcrumb ── */
 
-nav[aria-label="Breadcrumb"] {
+nav.breadcrumb {
   padding: 0;
   margin-bottom: 0;
 }
 .site-header {
   margin-bottom: 1.5rem;
 }
-nav[aria-label="Breadcrumb"] ol {
+nav.breadcrumb ol {
   list-style: none;
   padding: 0;
   margin: 0 auto;
@@ -202,16 +202,16 @@ nav[aria-label="Breadcrumb"] ol {
   font-weight: 510;
   line-height: 40px;
 }
-nav[aria-label="Breadcrumb"] li {
+nav.breadcrumb li {
   color: var(--text-quaternary);
 }
-nav[aria-label="Breadcrumb"] li a {
+nav.breadcrumb li a {
   color: var(--text-tertiary);
 }
-nav[aria-label="Breadcrumb"] li a:hover {
+nav.breadcrumb li a:hover {
   color: var(--text-primary);
 }
-nav[aria-label="Breadcrumb"] li + li::before {
+nav.breadcrumb li + li::before {
   content: "/";
   margin: 0 8px;
   color: var(--text-quaternary);
