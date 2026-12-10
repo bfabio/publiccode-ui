@@ -40,6 +40,11 @@ description:
       - Multi-language interface (English and Italian)
       - Software detail pages with screenshots and contact info
       - Fully static output, no server required
+    screenshots:
+      - .github/screenshots/home-search.png
+      - .github/screenshots/catalog-filters.png
+      - .github/screenshots/software-page.png
+      - .github/screenshots/software-screenshots.png
 
   it:
     shortDescription: >-
@@ -69,6 +74,11 @@ description:
       - Interfaccia multilingua (inglese e italiano)
       - Pagine di dettaglio con screenshot e contatti
       - Output completamente statico, nessun server necessario
+    screenshots:
+      - .github/screenshots/home-search.png
+      - .github/screenshots/catalog-filters.png
+      - .github/screenshots/software-page.png
+      - .github/screenshots/software-screenshots.png
 
 legal:
   license: BSD-3-Clause
