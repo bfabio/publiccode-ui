@@ -4,6 +4,7 @@ import { fetchAllSoftware, fetchLogs, apiConfigured } from '../lib/api.js';
 import SetupRequired from '../components/SetupRequired.astro';
 import { base } from '../lib/url.js';
 import { parseLogMessage } from '../lib/crawlerLog';
+import { resolveLicense } from '../lib/license.js';
 
 function countBy(items, keyFn) {
   const map = new Map();
@@ -23,7 +24,10 @@ const total = allSoftware.length;
 
 const byStatus = countBy(allSoftware, (s) => s.publiccode?.developmentStatus);
 const byType = countBy(allSoftware, (s) => s.publiccode?.softwareType);
-const byLicense = countBy(allSoftware, (s) => s.publiccode?.legal?.license);
+const licenseIds = await Promise.all(
+  allSoftware.map(async (s) => (await resolveLicense(s.publiccode?.legal?.license))?.id),
+);
+const byLicense = countBy(licenseIds, (id) => id);
 
 const categoryFreq = new Map();
 for (const s of allSoftware) {
