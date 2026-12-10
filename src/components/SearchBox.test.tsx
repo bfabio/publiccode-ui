@@ -128,7 +128,7 @@ describe("text composition", () => {
   });
 });
 
-describe("suggestion clicks", () => {
+describe("open suggestions", () => {
   beforeEach(async () => {
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
     destination = { href: "" };
@@ -189,5 +189,38 @@ describe("suggestion clicks", () => {
     expect(destination.href).toBe("");
     const link = container.querySelector<HTMLAnchorElement>('[role="option"] a')!;
     expect(link.getAttribute("href")).toBe("/catalog/software/sample/");
+  });
+
+  const escape = () => {
+    const event = new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true });
+    act(() => { input.dispatchEvent(event); });
+    return event;
+  };
+
+  it("closes the list on Escape and keeps the text and focus", () => {
+    act(() => { input.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true })); });
+    expect(escape().defaultPrevented).toBe(true);
+    expect(container.querySelector('[role="listbox"]')).toBeNull();
+    expect(input.getAttribute("aria-expanded")).toBe("false");
+    expect(input.hasAttribute("aria-activedescendant")).toBe(false);
+    expect(input.value).toBe("sam");
+    expect(document.activeElement).toBe(input);
+  });
+
+  it.each([
+    ["ArrowDown", () => input.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }))],
+    ["a click", () => input.click()],
+  ])("reopens the list on %s after Escape", (_, reopen) => {
+    escape();
+    act(() => { reopen(); });
+    expect(container.querySelector('[role="listbox"]')).not.toBeNull();
+    expect(input.getAttribute("aria-expanded")).toBe("true");
+  });
+
+  it("clears the field on a second Escape", () => {
+    escape();
+    escape();
+    expect(input.value).toBe("");
+    expect(document.activeElement).toBe(input);
   });
 });

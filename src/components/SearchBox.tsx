@@ -103,14 +103,21 @@ export const SearchBox: React.FC<SearchBoxProps> = ({ indexUrl, base, placeholde
     return top.map((entry) => entry.item);
   }, [inputValue, items]);
 
+  const listOpen = showSuggestions && suggestions.length > 0;
+
   const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
     // Keys pressed while an input method composes text belong to it.
     // Safari reports the confirming Enter after compositionend, with keyCode 229.
     if (e.nativeEvent.isComposing || e.keyCode === 229) return;
     if (e.key === "Escape") {
-      update("");
-      setShowSuggestions(false);
-      inputRef.current?.blur();
+      // The first Escape only closes the list, so the browser must not clear the field.
+      if (listOpen) {
+        e.preventDefault();
+        setShowSuggestions(false);
+        setSelectedIdx(-1);
+      } else {
+        update("");
+      }
       return;
     }
     if (e.key === "Enter") {
@@ -124,17 +131,19 @@ export const SearchBox: React.FC<SearchBoxProps> = ({ indexUrl, base, placeholde
       }
       return;
     }
-    if (!showSuggestions || suggestions.length === 0) return;
+    if (suggestions.length === 0) return;
+    // The arrows reopen a list closed with Escape.
     if (e.key === "ArrowDown") {
       e.preventDefault();
+      setShowSuggestions(true);
       setSelectedIdx((i) => (i + 1) % suggestions.length);
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
+      setShowSuggestions(true);
       setSelectedIdx((i) => (i - 1 + suggestions.length) % suggestions.length);
     }
-  }, [showSuggestions, suggestions, selectedIdx, base, inputValue, update, softwareHref]);
+  }, [listOpen, suggestions, selectedIdx, base, inputValue, update, softwareHref]);
 
-  const listOpen = showSuggestions && suggestions.length > 0;
   const activeOption = listOpen && selectedIdx >= 0 && selectedIdx < suggestions.length
     ? suggestionId(selectedIdx)
     : undefined;
@@ -153,6 +162,7 @@ export const SearchBox: React.FC<SearchBoxProps> = ({ indexUrl, base, placeholde
         onChange={(e) => { loadItems(); update(e.target.value); setShowSuggestions(true); setSelectedIdx(-1); }}
         onKeyDown={handleKeyDown}
         onFocus={() => { loadItems(); setShowSuggestions(true); }}
+        onClick={() => setShowSuggestions(true)}
         onBlur={() => setTimeout(() => setShowSuggestions(false), 150)}
         placeholder={placeholder}
         role="combobox"
