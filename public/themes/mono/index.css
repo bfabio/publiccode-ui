@@ -79,14 +79,14 @@
 }
 .setup-required code {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: #e2e8f0;
 }
 
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   font-weight: 400;
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.6;
   margin: 0;
   padding: 0;
@@ -144,7 +144,7 @@ nav[aria-label="Breadcrumb"] ol {
   max-width: 860px;
   display: flex;
   gap: 0;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 500;
   line-height: 44px;
   color: var(--text-quaternary);
@@ -177,7 +177,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
   width: 100%;
   padding: 14px 44px 14px 44px;
   font: inherit;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 400;
   color: var(--text-primary);
   background: var(--bg-elevated) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Ccircle cx='6.5' cy='6.5' r='4.5' stroke='%23aaa' stroke-width='1.5'/%3E%3Cpath d='M10 10L13.5 13.5' stroke='%23aaa' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 16px center / 16px 16px;
@@ -190,7 +190,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
 .catalog-search input[type="search"]::placeholder {
   color: var(--text-quaternary);
   font-family: 'JetBrains Mono', monospace;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .catalog-search input[type="search"]:focus {
   border-color: var(--accent);
@@ -246,7 +246,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
   padding: 10px 14px;
   cursor: pointer;
   border-radius: var(--radius-md);
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--text-secondary);
   text-align: left;
@@ -261,7 +261,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
   background: var(--bg-elevated);
   border-radius: var(--radius-sm);
   overflow: hidden;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 500;
   color: var(--text-tertiary);
 }
@@ -280,7 +280,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
 }
 .suggestion-desc {
   display: block;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 400;
   color: var(--text-quaternary);
   overflow: hidden;
@@ -299,7 +299,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
 .catalog-filters select,
 .catalog-toolbar select {
   font: inherit;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 500;
   width: 200px;
   color: var(--text-secondary);
@@ -316,13 +316,13 @@ nav[aria-label="Breadcrumb"] li + li::before {
 }
 .catalog-toolbar output {
   color: var(--text-tertiary);
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 500;
   margin-left: auto;
 }
 .clear-filters {
   font: inherit;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--accent);
   background: transparent;
@@ -343,7 +343,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
 }
 .catalog-more button {
   font: inherit;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--accent);
   background: transparent;
@@ -401,7 +401,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
 .catalog-results article header { display: block; grid-column: 1; }
 .catalog-results article header h2 {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 700;
   margin: 0;
   line-height: 1.4;
@@ -441,13 +441,13 @@ nav[aria-label="Breadcrumb"] li + li::before {
 .catalog-results article header p {
   margin: 4px 0 6px;
   color: var(--text-tertiary);
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.5;  hyphens: auto;
 }
 .catalog-results article footer {
   position: relative;
   z-index: 1;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--text-quaternary);
   grid-column: 1 / -1;
   grid-row: 2;
@@ -504,7 +504,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
   .activity-index-skeleton-value { animation: none; }
 }
 .activity-index-label {
-  font-size: 10px;
+  font-size: 0.625rem;
   font-weight: 500;
   color: var(--text-quaternary);
   text-transform: uppercase;
@@ -586,7 +586,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
   justify-content: space-between;
   margin: -0.2rem 0 0.7rem;
   color: var(--text-primary);
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -616,12 +616,12 @@ nav[aria-label="Breadcrumb"] li + li::before {
 .activity-score-panel p {
   margin: 0 0 0.75rem;
   color: var(--text-tertiary);
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .activity-score-panel table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .activity-score-panel th,
 .activity-score-panel td {
@@ -631,7 +631,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
 }
 .activity-score-panel th {
   color: var(--text-quaternary);
-  font-size: 10px;
+  font-size: 0.625rem;
   font-weight: 500;
   text-transform: uppercase;
 }
@@ -662,14 +662,14 @@ nav[aria-label="Breadcrumb"] li + li::before {
   flex-direction: column;
   gap: 4px;
   color: var(--text-tertiary);
-  font-size: 10px;
+  font-size: 0.625rem;
   text-transform: uppercase;
 }
 .activity-score-options select {
   width: 100%;
   padding: 5px 7px;
   font: inherit;
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--text-primary);
   background: var(--bg-elevated);
   border: 1px solid var(--border-standard);
@@ -688,7 +688,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
 .activity-score-splits h4 {
   margin: 0 0 0.55rem;
   color: var(--text-tertiary);
-  font-size: 10px;
+  font-size: 0.625rem;
   font-weight: 500;
   text-transform: uppercase;
 }
@@ -698,7 +698,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
   align-items: center;
   gap: 6px;
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .activity-score-splits label + label {
   margin-top: 6px;
@@ -714,7 +714,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
   min-width: 64px;
   padding: 8px 16px;
   font: inherit;
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: #fff;
   background: var(--accent);
   border: 1px solid var(--accent);
@@ -731,7 +731,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
   gap: 4px;
   padding: 4px 6px;
   font: inherit;
-  font-size: 10px;
+  font-size: 0.625rem;
   color: var(--text-tertiary);
   background: #fff;
   border-color: var(--border-standard);
@@ -766,8 +766,8 @@ nav[aria-label="Breadcrumb"] li + li::before {
   flex-direction: column;
   gap: 2px;
 }
-.settings-preference strong { font-size: 12px; }
-.settings-preference small { color: var(--text-tertiary); font-size: 11px; }
+.settings-preference strong { font-size: 0.75rem; }
+.settings-preference small { color: var(--text-tertiary); font-size: 0.6875rem; }
 .settings-switch {
   flex: 0 0 auto;
   width: 38px;
@@ -805,18 +805,18 @@ nav[aria-label="Breadcrumb"] li + li::before {
   display: block;
   margin-top: 3px;
   color: var(--accent);
-  font-size: 26px;
+  font-size: 1.625rem;
   font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 .activity-badge.is-na {
   color: var(--text-tertiary);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 500;
 }
 .activity-badge.is-na svg {
-  font-size: 20px;
+  font-size: 1.25rem;
 }
 .catalog-results .categories {
   display: flex;
@@ -828,7 +828,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
   grid-column: 1;
 }
 .catalog-results .categories li {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 500;
   color: var(--text-tertiary);
   background: transparent;
@@ -850,7 +850,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
 }
 .catalog-results .version-badge {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 500;
   color: var(--text-tertiary);
   background: var(--bg-elevated);
@@ -871,7 +871,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
 }
 
 .catalog-results .catalog-badge {
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 500;
   padding: 0;
   color: var(--text-quaternary);
@@ -905,7 +905,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
   margin-left: 0.5em;
 }
 .software-detail .short-description {
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: var(--text-tertiary);
   margin: 0.5rem 0 1rem;
 }
@@ -918,7 +918,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
   flex-wrap: wrap;
 }
 .software-detail header .categories li a {
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 500;
   background: transparent;
   border: 1px solid var(--border-standard);
@@ -943,7 +943,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
   gap: 6px;
   padding: 8px 18px;
   border-radius: var(--radius-md);
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 600;
 }
 .software-links a:first-child {
@@ -975,7 +975,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
   overflow: hidden;
 }
 .software-meta dt {
-  font-size: 10px;
+  font-size: 0.625rem;
   font-weight: 700;
   color: var(--text-quaternary);
   letter-spacing: 0.5px;
@@ -984,7 +984,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
 }
 .software-meta dd {
   margin: 0;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--text-primary);
   padding: 4px 16px 12px;
@@ -1036,7 +1036,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
 }
 .software-detail section li {
   margin-bottom: 6px;
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 
@@ -1048,7 +1048,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
   max-width: 72ch;
   line-height: 1.75;
   color: var(--text-secondary);
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 .software-description img {
   max-width: 100%;
@@ -1173,12 +1173,12 @@ dialog nav button:hover {
 [popover] h3 {
   margin: 0 0 0.75rem;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 700;
   color: var(--text-primary);
 }
 [popover] dt {
-  font-size: 10px;
+  font-size: 0.625rem;
   text-transform: uppercase;
   color: var(--text-quaternary);
   font-weight: 700;
@@ -1187,7 +1187,7 @@ dialog nav button:hover {
 }
 [popover] dd {
   margin: 2px 0 0;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 
 .home-hero h1 {
