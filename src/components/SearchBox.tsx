@@ -18,6 +18,7 @@ interface SearchBoxProps {
   base: string;
   placeholder?: string;
   clearLabel?: string;
+  loadingLabel?: string;
   value?: string;
   onChange?: (value: string) => void;
 }
@@ -29,7 +30,7 @@ const suggestionId = (index: number) => `search-suggestion-${index}`;
 const isPlainPress = (e: React.MouseEvent) =>
   e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
 
-export const SearchBox: React.FC<SearchBoxProps> = ({ indexUrl, base, placeholder = "Search...", clearLabel = "Clear search", value, onChange }) => {
+export const SearchBox: React.FC<SearchBoxProps> = ({ indexUrl, base, placeholder = "Search...", clearLabel = "Clear search", loadingLabel = "Loading", value, onChange }) => {
   const [internalValue, setInternalValue] = useState("");
   const inputValue = value ?? internalValue;
   const update = useCallback((v: string) => {
@@ -186,7 +187,7 @@ export const SearchBox: React.FC<SearchBoxProps> = ({ indexUrl, base, placeholde
         <>
           <style>{"@keyframes search-spin { to { transform: rotate(360deg) } }"}</style>
           <span
-            aria-label="Loading"
+            aria-label={loadingLabel}
             style={{
               position: "absolute",
               right: 12,

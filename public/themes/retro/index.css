@@ -13,7 +13,7 @@ a:visited { color: #551a8b; }
 
 main { max-width: 1000px; }
 
-nav[aria-label="Breadcrumb"] ol {
+nav.breadcrumb ol {
   list-style: none;
   padding: 0;
   margin: 0 0 8px;
@@ -21,7 +21,7 @@ nav[aria-label="Breadcrumb"] ol {
   gap: 0;
   font-size: 0.6875rem;
 }
-nav[aria-label="Breadcrumb"] li + li::before {
+nav.breadcrumb li + li::before {
   content: " > ";
   margin: 0 4px;
   color: #828282;

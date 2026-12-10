@@ -157,11 +157,11 @@ const badgeRadar = makeRadar(
         <h1>{pc.name} {pc.softwareVersion && <small>{pc.softwareVersion}</small>}</h1>
         <p class="short-description" lang={descLang}>{desc.shortDescription}</p>
         {pc.categories?.length > 0 && (
-          <ul class="categories" aria-label="Categories">
+          <ul class="categories" aria-label={t(locale, 'categories')}>
             {pc.categories.map((c) => <li><a href={`${base}/software/?category=${c}`}>{c}</a></li>)}
           </ul>
         )}
-        <nav class="software-links" aria-label="Software links">
+        <nav class="software-links" aria-label={t(locale, 'software_links')}>
           {safeUrl(pc.url) && <a href={safeUrl(pc.url)} rel="noopener"><Fragment set:html={faIcon('code-branch')} /> {t(locale, 'source_code')}</a>}
           {safeUrl(pc.landingURL) && <a href={safeUrl(pc.landingURL)} rel="noopener"><Fragment set:html={faIcon('globe')} /> {t(locale, 'website')}</a>}
           {docs.documentation && <a href={docs.documentation} rel="noopener"><Fragment set:html={faIcon('book')} /> {t(locale, 'documentation')}</a>}

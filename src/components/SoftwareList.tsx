@@ -78,6 +78,7 @@ interface Labels {
   filters: string;
   sortBy: string;
   showMore: string;
+  categories?: string;
   hasActivityData?: string;
   activityScore?: string;
   activityScorePending?: string;
@@ -622,7 +623,7 @@ export const SoftwareList: React.FC<{ items: SoftwareItem[]; base: string; label
               <p lang={item.lang}>{highlight(item.shortDescription, searchQuery)}</p>
             </header>
             <footer>
-              <ul className="categories" aria-label="Categories">
+              <ul className="categories" aria-label={l.categories ?? "Categories"}>
                 {item.categories.slice(0, 3).map((cat) => (
                   <li key={cat}>
                     <button type="button" onClick={() => setCategory(cat)}>{cat}</button>
