@@ -317,7 +317,7 @@ const settingsHref = `${localeBase(locale)}/settings/`;
     background: none;
     border: none;
     cursor: pointer;
-    font-size: 16px;
+    font-size: 1rem;
     padding: 8px;
     color: inherit;
     opacity: 0.5;
@@ -350,7 +350,7 @@ const settingsHref = `${localeBase(locale)}/settings/`;
     background: none;
     cursor: pointer;
     font: inherit;
-    font-size: 13px;
+    font-size: 0.8125rem;
     text-align: left;
     border-radius: 4px;
     color: inherit;
@@ -385,7 +385,7 @@ const settingsHref = `${localeBase(locale)}/settings/`;
     padding-top: 6px;
     color: var(--text-quaternary, #888);
     border-top: 1px solid var(--border-subtle, #eee);
-    font-size: 10px;
+    font-size: 0.625rem;
     font-weight: 600;
     letter-spacing: 0.05em;
     text-transform: uppercase;
@@ -396,7 +396,7 @@ const settingsHref = `${localeBase(locale)}/settings/`;
   .activity-weights-btn {
     flex-shrink: 0;
     padding: 8px;
-    font-size: 16px;
+    font-size: 1rem;
     color: inherit;
     background: none;
     border: none;
@@ -470,7 +470,7 @@ const settingsHref = `${localeBase(locale)}/settings/`;
     display: none;
     padding: 10px;
     margin: -10px -10px -10px 0;
-    font-size: 18px;
+    font-size: 1.125rem;
     line-height: 1;
     color: var(--text-tertiary, #666);
     background: none;
@@ -500,12 +500,12 @@ const settingsHref = `${localeBase(locale)}/settings/`;
   }
   .activity-weights-drawer h3 {
     margin: 0;
-    font-size: 14px;
+    font-size: 0.875rem;
     color: var(--text-primary, inherit);
   }
   .activity-weights-drawer .settings-intro {
     margin: 0.35rem 0 0.75rem;
-    font-size: 12px;
+    font-size: 0.75rem;
     color: var(--text-tertiary, #666);
   }
   .activity-weights-drawer .activity-debug {
@@ -561,7 +561,7 @@ const settingsHref = `${localeBase(locale)}/settings/`;
     gap: 6px;
     padding: 0;
     font: inherit;
-    font-size: 13px;
+    font-size: 0.8125rem;
     font-weight: 510;
     color: var(--text-secondary);
     background: transparent;
@@ -621,20 +621,20 @@ const settingsHref = `${localeBase(locale)}/settings/`;
   }
   .opencode-badges [popover] p {
     margin: 0.5rem 0 0;
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .badge-levels { margin: 0.8rem 0 0; }
   .badge-levels dt {
     margin-top: 0.5rem;
     color: var(--text-tertiary);
-    font-size: 13px;
+    font-size: 0.8125rem;
     font-weight: 510;
   }
   .badge-levels dt.current { color: var(--text-primary); }
   .badge-levels dd {
     margin: 2px 0 0 1.75rem;
     color: var(--text-quaternary);
-    font-size: 12px;
+    font-size: 0.75rem;
   }
   .badge-levels dd.current { color: var(--text-secondary); }
   .badge-link {
@@ -642,7 +642,7 @@ const settingsHref = `${localeBase(locale)}/settings/`;
     gap: 0.35em;
     align-items: center;
     margin-top: 0.8rem;
-    font-size: 12px;
+    font-size: 0.75rem;
   }
   .badge-link svg { width: 0.8em; }
   #radar-popover {
@@ -667,7 +667,7 @@ const settingsHref = `${localeBase(locale)}/settings/`;
     border-bottom: 2px solid transparent;
     cursor: pointer;
     font: inherit;
-    font-size: 11px;
+    font-size: 0.6875rem;
     font-weight: 510;
   }
   .radar-tab[aria-selected="true"] {
@@ -679,7 +679,7 @@ const settingsHref = `${localeBase(locale)}/settings/`;
     margin: 0;
     padding: 2rem 0;
     color: var(--text-tertiary);
-    font-size: 13px;
+    font-size: 0.8125rem;
     text-align: center;
   }
   .activity-radar.is-loading { visibility: hidden; }
@@ -688,7 +688,7 @@ const settingsHref = `${localeBase(locale)}/settings/`;
   }
   .activity-weight-title {
     margin: 0 0 0.35rem;
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 650;
     color: var(--text-secondary, #555);
     text-align: center;
@@ -712,7 +712,7 @@ const settingsHref = `${localeBase(locale)}/settings/`;
     stroke-linejoin: round;
   }
   .activity-weight-pie text {
-    font-size: 11px;
+    font-size: 0.6875rem;
     fill: currentColor;
   }
   .activity-weight-pie .activity-weight-legend-item {
@@ -745,7 +745,7 @@ const settingsHref = `${localeBase(locale)}/settings/`;
     fill: var(--dim-color);
   }
   .activity-free-points {
-    font-size: 11px;
+    font-size: 0.6875rem;
     color: var(--text-tertiary, #888);
     white-space: nowrap;
   }
@@ -860,7 +860,7 @@ const settingsHref = `${localeBase(locale)}/settings/`;
     align-items: center;
     padding: 6px 12px;
     font: inherit;
-    font-size: 13px;
+    font-size: 0.8125rem;
     color: var(--text-secondary, inherit);
     background: var(--surface-btn, transparent);
     border: 1px solid var(--border-solid, #ccc);
@@ -874,9 +874,13 @@ const settingsHref = `${localeBase(locale)}/settings/`;
     display: inline-flex;
     gap: 0.45rem;
     align-items: center;
-    font-size: 13px;
+    font-size: 0.8125rem;
     color: var(--text-tertiary, #666);
     white-space: nowrap;
+    max-width: 100%;
+  }
+  .catalog-toolbar .sort-control select {
+    min-width: 0;
   }
   /* The SSG list renders without JS, but search, filters, sorting and
      load-more only work after hydration: hide the dead controls. */
@@ -926,7 +930,7 @@ const settingsHref = `${localeBase(locale)}/settings/`;
   .filters-active-count {
     min-width: 1.2rem;
     padding: 0 0.3rem;
-    font-size: 11px;
+    font-size: 0.6875rem;
     line-height: 1.2rem;
     text-align: center;
     color: #fff;
@@ -949,7 +953,7 @@ const settingsHref = `${localeBase(locale)}/settings/`;
     z-index: 20;
     padding: 0.45rem 0.7rem;
     color: var(--text-secondary, inherit);
-    font-size: 12px;
+    font-size: 0.75rem;
     white-space: nowrap;
     background: var(--bg-surface, #fff);
     border: 1px solid var(--border-standard, #ccc);
@@ -976,7 +980,7 @@ const settingsHref = `${localeBase(locale)}/settings/`;
     align-items: center;
     justify-content: center;
     padding: 6px 10px;
-    font-size: 13px;
+    font-size: 0.8125rem;
     color: var(--text-tertiary, #666);
     background: transparent;
     border: 0;
@@ -1003,7 +1007,7 @@ const settingsHref = `${localeBase(locale)}/settings/`;
     align-items: center;
     padding: 4px 12px;
     font: inherit;
-    font-size: 12px;
+    font-size: 0.75rem;
     color: var(--text-tertiary, #666);
     background: transparent;
     border: 1px solid var(--border-solid, #ccc);
@@ -1016,7 +1020,7 @@ const settingsHref = `${localeBase(locale)}/settings/`;
   }
   .catalog-table {
     width: 100%;
-    font-size: 14px;
+    font-size: 0.875rem;
     border-collapse: collapse;
   }
   .catalog-table th,
@@ -1069,13 +1073,13 @@ const settingsHref = `${localeBase(locale)}/settings/`;
   }
   .radar-label {
     fill: var(--text-tertiary);
-    font-size: 13px;
+    font-size: 0.8125rem;
     font-weight: 510;
   }
   @media (max-width: 600px) {
     .opencode-badges { align-items: flex-start; }
     .opencode-badge-list { gap: 0.65rem; }
-    .opencode-badges .badge { font-size: 12px; }
+    .opencode-badges .badge { font-size: 0.75rem; }
   }
   /* The activity metrics and score breakdown are shared by every theme.
      Themes that predate them never styled these classes, so the rules
@@ -1086,7 +1090,7 @@ const settingsHref = `${localeBase(locale)}/settings/`;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 13px;
+    font-size: 0.8125rem;
     font-weight: 510;
     color: var(--text-secondary, #555);
     cursor: pointer;
@@ -1108,7 +1112,7 @@ const settingsHref = `${localeBase(locale)}/settings/`;
   .activity-settings .settings-intro {
     margin: 0 0 1rem;
     color: var(--text-tertiary, #666);
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   .software-metrics-head {
     display: flex;
@@ -1127,7 +1131,7 @@ const settingsHref = `${localeBase(locale)}/settings/`;
     border-bottom: 0;
   }
   .software-metrics-overview {
-    font-size: 13px;
+    font-size: 0.8125rem;
     font-weight: 510;
     color: var(--accent-bright, #4c5fd5);
     white-space: nowrap;
@@ -1145,7 +1149,7 @@ const settingsHref = `${localeBase(locale)}/settings/`;
     padding: 1rem 1.25rem;
   }
   .metrics-group h3 {
-    font-size: 11px;
+    font-size: 0.6875rem;
     text-transform: uppercase;
     letter-spacing: 0.3px;
     color: var(--text-quaternary, #888);
@@ -1159,12 +1163,12 @@ const settingsHref = `${localeBase(locale)}/settings/`;
     margin: 0;
   }
   .metrics-group dt {
-    font-size: 13px;
+    font-size: 0.8125rem;
     color: var(--text-tertiary, #666);
   }
   .metrics-group dd {
     margin: 0;
-    font-size: 13px;
+    font-size: 0.8125rem;
     font-weight: 510;
     color: var(--text-primary, inherit);
     font-variant-numeric: tabular-nums;
@@ -1189,7 +1193,7 @@ const settingsHref = `${localeBase(locale)}/settings/`;
     margin-bottom: 2rem;
   }
   .activity-meta {
-    font-size: 13px;
+    font-size: 0.8125rem;
     color: var(--text-tertiary, #666);
   }
   .activity-distribution {
@@ -1211,7 +1215,7 @@ const settingsHref = `${localeBase(locale)}/settings/`;
   }
   .activity-label {
     grid-column: 1 / -1;
-    font-size: 10px;
+    font-size: 0.625rem;
     font-weight: 510;
     letter-spacing: 0.3px;
     text-transform: uppercase;
@@ -1241,7 +1245,7 @@ const settingsHref = `${localeBase(locale)}/settings/`;
     gap: 8px;
   }
   .activity-title {
-    font-size: 13px;
+    font-size: 0.8125rem;
     font-weight: 510;
     color: var(--text-secondary, #555);
     text-transform: uppercase;
@@ -1259,7 +1263,7 @@ const settingsHref = `${localeBase(locale)}/settings/`;
     justify-content: center;
     gap: 6px;
     font: inherit;
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 510;
     color: var(--text-secondary, #555);
     background: transparent;
@@ -1327,7 +1331,7 @@ const settingsHref = `${localeBase(locale)}/settings/`;
     cursor: pointer;
   }
   .activity-split-toggle svg {
-    font-size: 10px;
+    font-size: 0.625rem;
     color: var(--text-quaternary, #888);
     transition: transform 0.15s;
   }
@@ -1347,13 +1351,13 @@ const settingsHref = `${localeBase(locale)}/settings/`;
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 12px;
+    font-size: 0.75rem;
     color: var(--text-tertiary, #666);
   }
   .activity-split input {
     width: 64px;
     font: inherit;
-    font-size: 13px;
+    font-size: 0.8125rem;
     color: var(--text-primary, inherit);
     background: var(--surface-btn, transparent);
     border: 1px solid var(--border-solid, #ccc);
@@ -1382,7 +1386,7 @@ const settingsHref = `${localeBase(locale)}/settings/`;
     margin: 0;
   }
   .activity-config legend {
-    font-size: 11px;
+    font-size: 0.6875rem;
     text-transform: uppercase;
     letter-spacing: 0.3px;
     color: var(--text-quaternary, #888);
@@ -1403,13 +1407,13 @@ const settingsHref = `${localeBase(locale)}/settings/`;
     display: flex;
     flex-direction: column;
     gap: 4px;
-    font-size: 12px;
+    font-size: 0.75rem;
     color: var(--text-tertiary, #666);
   }
   .config-grid input,
   .config-grid select {
     font: inherit;
-    font-size: 13px;
+    font-size: 0.8125rem;
     color: var(--text-primary, inherit);
     background: var(--surface-btn, transparent);
     border: 1px solid var(--border-solid, #ccc);
@@ -1423,7 +1427,7 @@ const settingsHref = `${localeBase(locale)}/settings/`;
   }
   .activity-reset {
     font: inherit;
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 510;
     color: var(--text-tertiary, #666);
     background: transparent;
@@ -1442,7 +1446,7 @@ const settingsHref = `${localeBase(locale)}/settings/`;
     gap: 6px;
     width: fit-content;
     margin: 0;
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 510;
     color: var(--accent-bright, #4c5fd5);
     border: 1px solid var(--accent, #4c5fd5);
@@ -1455,7 +1459,7 @@ const settingsHref = `${localeBase(locale)}/settings/`;
     justify-content: center;
     width: 22px;
     height: 22px;
-    font-size: 11px;
+    font-size: 0.6875rem;
     color: var(--accent-bright, #4c5fd5);
     background: transparent;
     border: none;
@@ -1481,7 +1485,7 @@ const settingsHref = `${localeBase(locale)}/settings/`;
     width: 26px;
     height: 26px;
     flex: none;
-    font-size: 10px;
+    font-size: 0.625rem;
     color: var(--text-secondary, #555);
     background: var(--surface-btn, transparent);
     border: 1px solid var(--border-solid, #ccc);

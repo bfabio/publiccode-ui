@@ -1,7 +1,7 @@
 /* base */
 body {
   font-family: verdana, arial, helvetica, sans-serif;
-  font-size: 13px;
+  font-size: 0.8125rem;
   margin: 0;
   padding: 8px;
   color: #000;
@@ -19,7 +19,7 @@ nav[aria-label="Breadcrumb"] ol {
   margin: 0 0 8px;
   display: flex;
   gap: 0;
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 nav[aria-label="Breadcrumb"] li + li::before {
   content: " > ";
@@ -78,7 +78,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
+  font-size: 0.6875rem;
   overflow: hidden;
 }
 .suggestion-thumb img {
@@ -95,7 +95,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
 }
 .suggestion-desc {
   color: #828282;
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 
 .catalog-filters {
@@ -137,7 +137,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
   left: 0;
   margin-left: 0;
   color: #828282;
-  font-size: 10px;
+  font-size: 0.625rem;
 }
 .catalog-results article figure {
   display: none;
@@ -147,7 +147,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
 }
 .catalog-results article header h2 {
   display: inline;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: normal;
   margin: 0;
 }
@@ -162,7 +162,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
   margin: 4px 0 0 18px;
   padding-top: 4px;
   color: #828282;
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .catalog-results article footer::before {
   content: none;
@@ -175,7 +175,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
   display: inline-block;
   margin-left: 8px;
   color: #000;
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .catalog-results .activity-index.is-loading {
   vertical-align: middle;
@@ -236,7 +236,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
   background: #fff;
   border: 1px solid #000;
   box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.2);
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .catalog-results .activity-score-panel::before {
   content: none;
@@ -330,7 +330,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
 }
 .catalog-results .activity-score-splits h4 {
   margin: 0 0 4px;
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .catalog-results .activity-score-splits label {
   display: flex;
@@ -364,7 +364,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
   gap: 4px;
   padding: 3px 5px;
   font: inherit;
-  font-size: 10px;
+  font-size: 0.625rem;
   color: #000;
   background: #fff;
   border: 1px solid #000;
@@ -390,8 +390,8 @@ nav[aria-label="Breadcrumb"] li + li::before {
   flex-direction: column;
   gap: 2px;
 }
-.settings-preference strong { font-size: 11px; }
-.settings-preference small { color: #828282; font-size: 10px; }
+.settings-preference strong { font-size: 0.6875rem; }
+.settings-preference small { color: #828282; font-size: 0.625rem; }
 .settings-switch {
   flex: 0 0 auto;
   width: 34px;
@@ -452,7 +452,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
 
 /* detail */
 .software-detail header h1 {
-  font-size: 18px;
+  font-size: 1.125rem;
   margin: 0 0 4px;
 }
 .software-detail header h1 small {
@@ -501,7 +501,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
   grid-template-columns: auto 1fr;
   gap: 2px 12px;
   margin: 8px 0;
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .software-meta dt {
   font-weight: bold;
@@ -516,7 +516,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
   border-top: 1px solid #ccc;
 }
 .software-detail section h2 {
-  font-size: 14px;
+  font-size: 0.875rem;
   margin: 0 0 4px;
 }
 .software-detail section ul {
@@ -532,7 +532,7 @@ nav[aria-label="Breadcrumb"] li + li::before {
   max-width: 100%;
 }
 .software-description :is(h3, h4, h5, h6) {
-  font-size: 13px;
+  font-size: 0.8125rem;
   margin: 8px 0 4px;
 }
 
@@ -663,11 +663,11 @@ dialog nav button,
   padding: 16px 0;
 }
 .setup-required .setup-icon {
-  font-size: 24px;
+  font-size: 1.5rem;
   color: #828282;
 }
 .setup-required h1 {
-  font-size: 16px;
+  font-size: 1rem;
   margin: 8px 0;
 }
 .setup-required pre {
