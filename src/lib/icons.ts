@@ -4,17 +4,10 @@ import {
   faGlobe,
   faBook,
   faFileCode,
-  faGavel,
-  faCircleInfo,
-  faCube,
-  faWrench,
-  faDesktop,
-  faLanguage,
   faListCheck,
   faImages,
   faAlignLeft,
   faAddressBook,
-  faLayerGroup,
   faGear,
   faScaleBalanced,
   faChartPie,
@@ -25,15 +18,13 @@ import {
   faArrowsRotate,
   faLink,
 } from '@fortawesome/free-solid-svg-icons';
-import { faCalendar } from '@fortawesome/free-regular-svg-icons';
 import { faWindows, faApple, faLinux, faAndroid } from '@fortawesome/free-brands-svg-icons';
 
 library.add(
-  faCodeBranch, faGlobe, faBook, faFileCode, faGavel, faCircleInfo,
-  faCube, faWrench, faDesktop, faLanguage, faListCheck, faImages,
-  faAlignLeft, faAddressBook, faLayerGroup, faGear, faCalendar,
-  faScaleBalanced, faChartPie, faCheck, faArrowUpRightFromSquare,
-  faShieldHalved, faHeartPulse, faArrowsRotate, faLink,
+  faCodeBranch, faGlobe, faBook, faFileCode, faListCheck, faImages,
+  faAlignLeft, faAddressBook, faGear, faScaleBalanced, faChartPie, faCheck,
+  faArrowUpRightFromSquare, faShieldHalved, faHeartPulse, faArrowsRotate,
+  faLink,
   faWindows, faApple, faLinux, faAndroid,
 );
 
