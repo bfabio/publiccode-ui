@@ -28,6 +28,9 @@ const themes = readdirSync('public/themes', { withFileTypes: true })
   .map((d) => d.name)
   .sort();
 const defaultTheme = import.meta.env.THEME || 'default';
+if (!themes.includes(defaultTheme)) {
+  throw new Error(`THEME "${defaultTheme}" does not exist. Available themes: ${themes.join(', ')}`);
+}
 const { title, description, breadcrumbs = [] } = Astro.props;
 const locale = Astro.currentLocale ?? 'en';
 const routePath = routePathname(Astro.url.pathname, base);
