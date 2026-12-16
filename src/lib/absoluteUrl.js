@@ -17,11 +17,3 @@ export function absoluteUrl(url, repoUrl) {
       return `${repo.protocol}//${repo.hostname}` + path.join(repo.pathname, '-/raw/HEAD', url);
   }
 }
-
-export function resolveLogo(publiccode) {
-  const desc = publiccode.description?.en
-    ?? publiccode.description?.[Object.keys(publiccode.description ?? {})[0]]
-    ?? {};
-  const raw = publiccode.logo ?? desc.screenshots?.[0] ?? null;
-  return absoluteUrl(raw, publiccode.url);
-}
