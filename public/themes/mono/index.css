@@ -649,60 +649,6 @@ nav.breadcrumb li + li::before {
   background: var(--bg-elevated);
   border: 1px solid var(--border-standard);
 }
-.activity-score-options {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 0.8rem;
-  padding-top: 0.8rem;
-  border-top: 1px solid var(--border-standard);
-}
-.activity-score-options label {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  color: var(--text-tertiary);
-  font-size: 0.625rem;
-  text-transform: uppercase;
-}
-.activity-score-options select {
-  width: 100%;
-  padding: 5px 7px;
-  font: inherit;
-  font-size: 0.6875rem;
-  color: var(--text-primary);
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-standard);
-}
-.activity-score-splits {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 10px;
-}
-.activity-score-splits section {
-  padding: 0.7rem;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
-}
-.activity-score-splits h4 {
-  margin: 0 0 0.55rem;
-  color: var(--text-tertiary);
-  font-size: 0.625rem;
-  font-weight: 500;
-  text-transform: uppercase;
-}
-.activity-score-splits label {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 6px;
-  color: var(--text-secondary);
-  font-size: 0.6875rem;
-}
-.activity-score-splits label + label {
-  margin-top: 6px;
-}
 .activity-score-actions {
   display: flex;
   justify-content: flex-end;
@@ -842,22 +788,6 @@ nav.breadcrumb li + li::before {
   background: var(--bg-elevated);
   border-color: var(--text-quaternary);
 }
-.catalog-results .card-meta {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-.catalog-results .version-badge {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.6875rem;
-  font-weight: 500;
-  color: var(--text-tertiary);
-  background: var(--bg-elevated);
-  border-radius: var(--radius-sm);
-  padding: 1px 6px;
-}
-.catalog-results .type-label { display: none; }
 .catalog-results .license {
   color: var(--text-tertiary);
   font-weight: 500;
@@ -1149,17 +1079,6 @@ dialog nav button:hover {
 #lightbox-close:hover {
   background: rgba(0,0,0,0.1);
 }
-
-.license-trigger {
-  background: none;
-  border: none;
-  padding: 0;
-  color: var(--accent);
-  cursor: pointer;
-  font: inherit;
-  text-decoration: underline dotted;
-}
-.license-trigger:hover { color: var(--accent-hover); }
 
 [popover] {
   background: #fff;

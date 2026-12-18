@@ -307,40 +307,6 @@ nav.breadcrumb li + li::before {
   width: 36px;
   font: inherit;
 }
-.catalog-results .activity-score-options,
-.catalog-results .activity-score-splits {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 8px;
-  padding-top: 8px;
-  border-top: 1px solid #000;
-}
-.catalog-results .activity-score-options label,
-.catalog-results .activity-score-splits section {
-  flex: 1 1 180px;
-}
-.catalog-results .activity-score-options label {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-.catalog-results .activity-score-options select {
-  font: inherit;
-}
-.catalog-results .activity-score-splits h4 {
-  margin: 0 0 4px;
-  font-size: 0.6875rem;
-}
-.catalog-results .activity-score-splits label {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px;
-}
-.catalog-results .activity-score-splits label + label {
-  margin-top: 4px;
-}
 .catalog-results .activity-score-actions {
   margin-top: 6px;
   padding-top: 2px;
